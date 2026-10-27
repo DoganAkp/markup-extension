@@ -1,0 +1,26 @@
+/* Markup — styles injected into web pages. Everything is prefixed to avoid clashing with the page. */
+mark.mk-note { background-color: var(--mk-color, #fff176); color: inherit; padding: 0; border-radius: 2px; cursor: pointer; }
+mark.mk-note.mk-underline { background: transparent; text-decoration: underline; text-decoration-color: var(--mk-color, #fff176); text-decoration-thickness: 3px; text-underline-offset: 2px; }
+mark.mk-note:hover { outline: 2px solid rgba(0,0,0,.35); outline-offset: 1px; }
+
+.mk-lens {
+  position: fixed; z-index: 2147483647; width: 260px; height: 260px; border-radius: 50%;
+  overflow: hidden; border: 3px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.35), 0 12px 32px rgba(0,0,0,.35);
+  cursor: grab; background: #fff; user-select: none; touch-action: none;
+}
+.mk-lens.mk-dragging { cursor: grabbing; }
+.mk-lens .mk-lens-clone { position: absolute; top: 0; left: 0; transform-origin: 0 0; pointer-events: none; }
+.mk-lens .mk-lens-zoom {
+  position: absolute; right: 16px; bottom: 16px; padding: 2px 8px; border-radius: 999px;
+  background: rgba(0,0,0,.65); color: #fff; font: 600 12px/1.6 system-ui, sans-serif; pointer-events: none;
+}
+.mk-lens .mk-lens-close {
+  position: absolute; top: 14px; right: 14px; width: 26px; height: 26px; border-radius: 50%; border: 0;
+  background: rgba(0,0,0,.65); color: #fff; font: 700 14px/26px system-ui, sans-serif; cursor: pointer; text-align: center; padding: 0;
+}
+.mk-toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 2147483647;
+  background: #1f2937; color: #fff; padding: 8px 14px; border-radius: 8px; font: 13px/1.4 system-ui, sans-serif;
+  box-shadow: 0 6px 20px rgba(0,0,0,.3); pointer-events: none; opacity: 0; transition: opacity .2s;
+}
+.mk-toast.mk-show { opacity: 1; }

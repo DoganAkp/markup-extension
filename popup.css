@@ -1,0 +1,27 @@
+:root { --ink: #1f2430; --muted: #6b7280; --line: #e5e7eb; --bg: #fafaf7; --accent: #1f2430; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --ink: #eef0f4; --muted: #9aa3b2; --line: #2f3542; --bg: #1a1d24; --accent: #eef0f4; } }
+* { box-sizing: border-box; }
+body { width: 290px; margin: 0; padding: 12px 14px 14px; background: var(--bg); color: var(--ink); font: 13.5px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+.brand { font-weight: 700; font-size: 16px; letter-spacing: -0.01em; }
+.count { font-size: 12px; color: var(--muted); }
+section { padding: 10px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+.hint { margin: 0; color: var(--muted); font-size: 12.5px; }
+.hint.small { font-size: 11.5px; }
+.label { font-weight: 600; }
+.swatches { display: flex; gap: 8px; }
+.swatches button { width: 28px; height: 28px; border-radius: 50%; border: 2px solid transparent; background: var(--c, #fff176); cursor: pointer; padding: 0; }
+.swatches button.on { border-color: var(--accent); box-shadow: 0 0 0 2px var(--bg) inset; }
+.row { display: flex; gap: 8px; }
+.row.between { justify-content: space-between; align-items: center; }
+.btn { flex: 1; border: 1px solid var(--line); background: transparent; color: inherit; padding: 8px 10px; border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer; }
+.btn:hover { border-color: var(--muted); }
+.btn.primary { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+.btn.primary:hover { opacity: .9; }
+.row.between .btn { flex: 0 0 auto; min-width: 72px; }
+.zoom { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; font-size: 12.5px; color: var(--muted); }
+.zoom input { width: 100%; }
+.zoom output { min-width: 34px; text-align: right; font-variant-numeric: tabular-nums; }
+.status { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); }
+.status.error { color: #c0392b; }
+:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; }

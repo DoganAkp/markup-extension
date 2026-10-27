@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Markup</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <span class="brand">Markup</span>
+    <span class="count" id="count"></span>
+  </header>
+
+  <section>
+    <p class="hint">Select text on the page, pick a colour, then choose a style.</p>
+    <div class="swatches" id="swatches" role="radiogroup" aria-label="Colour">
+      <button type="button" data-color="#fff176" class="on" aria-label="Yellow"></button>
+      <button type="button" data-color="#b9f6ca" aria-label="Green"></button>
+      <button type="button" data-color="#f8bbd0" aria-label="Pink"></button>
+      <button type="button" data-color="#b3e5fc" aria-label="Blue"></button>
+      <button type="button" data-color="#ffcc80" aria-label="Orange"></button>
+    </div>
+    <div class="row">
+      <button class="btn primary" id="highlight" type="button">Highlight</button>
+      <button class="btn primary" id="underline" type="button">Underline</button>
+    </div>
+    <div class="row">
+      <button class="btn" id="remove" type="button">Remove mark</button>
+      <button class="btn" id="clear" type="button">Clear page</button>
+    </div>
+    <p class="hint small">Shortcut: Alt+Shift+H highlights the selection. Alt+click a mark on the page to remove it.</p>
+  </section>
+
+  <section>
+    <div class="row between">
+      <span class="label">Magnifier</span>
+      <button class="btn" id="lens" type="button">Show</button>
+    </div>
+    <label class="zoom"><span>Zoom</span><input id="zoom" type="range" min="1.25" max="6" step="0.25" value="2"><output id="zoomOut">2×</output></label>
+    <p class="hint small">Drag the lens around the page, scroll on it to zoom, press Esc to close. Alt+Shift+M toggles it.</p>
+  </section>
+
+  <p id="status" class="status" role="status" hidden></p>
+  <script src="popup.js"></script>
+</body>
+</html>
